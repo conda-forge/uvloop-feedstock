@@ -1,0 +1,66 @@
+schema_version: 1
+
+context:
+  version: "0.23.0"
+
+package:
+  name: uvloop
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/u/uvloop/uvloop-${{ version }}.tar.gz
+  sha256: 28d160f51ab4da3b187063652e643dea6831072add4adc1e6d62afbe73b6be27
+
+build:
+  number: 0
+  skip:
+    - win
+  script:
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --config-settings="--build-option=build_ext" --config-settings="--build-option=--cython-always" --config-settings="--build-option=--use-system-libuv"
+
+requirements:
+  build:
+    - if: build_platform != target_platform
+      then:
+        - cross-python_${{ target_platform }}
+        - cython >=3,<4
+        - python
+    - make
+    - ${{ stdlib("c") }}
+    - ${{ compiler("c") }}
+  host:
+    - cython >=3,<4
+    - libuv
+    - packaging >=20
+    - pip
+    - python
+    - setuptools >=60
+    - wheel
+  run:
+    - python
+    - ${{ pin_compatible("libuv", upper_bound="x") }}
+
+tests:
+  - python:
+      imports:
+        - uvloop
+      pip_check: true
+
+about:
+  homepage: http://github.com/MagicStack/uvloop
+  license: MIT OR Apache-2.0
+  license_file:
+    - LICENSE-MIT
+    - LICENSE-APACHE
+  summary: Ultra fast implementation of asyncio event loop on top of libuv.
+  description: |
+    uvloop is a fast, drop-in replacement of the built-in asyncio event loop.
+    uvloop is implemented in Cython and uses libuv under the hood.
+  documentation: http://uvloop.readthedocs.org
+  repository: http://github.com/MagicStack/uvloop
+
+extra:
+  recipe-maintainers:
+    - nehaljwani
+    - carlodri
+    - jakirkham
