@@ -42,8 +42,7 @@ tests:
       imports:
         - uvloop
       pip_check: true
-  - script:
-      - python -c "import asyncio, uvloop; uvloop.run(asyncio.sleep(0)); assert isinstance(uvloop.new_event_loop(), uvloop.Loop)"
+  - script: run_test.py
 
 about:
   homepage: https://github.com/MagicStack/uvloop
