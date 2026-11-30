@@ -3,19 +3,18 @@ About uvloop-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/uvloop-feedstock/blob/main/LICENSE.txt)
 
-Home: http://github.com/MagicStack/uvloop
+Home: https://github.com/MagicStack/uvloop
 
 Package license: MIT OR Apache-2.0
 
 Summary: Ultra fast implementation of asyncio event loop on top of libuv.
 
-Development: http://github.com/MagicStack/uvloop
+Development: https://github.com/MagicStack/uvloop
 
-Documentation: http://uvloop.readthedocs.org
+Documentation: https://uvloop.readthedocs.io/
 
 uvloop is a fast, drop-in replacement of the built-in asyncio event loop.
 uvloop is implemented in Cython and uses libuv under the hood.
-
 
 Current build status
 ====================
