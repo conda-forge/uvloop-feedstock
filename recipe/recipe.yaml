@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "0.23.0"
+  version: "0.24.0"
 
 package:
   name: uvloop
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/u/uvloop/uvloop-${{ version }}.tar.gz
-  sha256: 28d160f51ab4da3b187063652e643dea6831072add4adc1e6d62afbe73b6be27
+  sha256: 5249873ab53a31c2593c5edcfe0cbb334c733b3f15740e0b8576bb3b66c7ce3b
 
 build:
   number: 0
